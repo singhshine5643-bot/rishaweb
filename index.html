@@ -116,7 +116,7 @@
         const url = safeUrl(p.url || "");
         return `<article class="card">
           <h3>${escapeHtml(p.name || "Untitled portal")}</h3>
-          <p>${escapeHtml(p.description || p.url || "Open this portal")}</p>
+          <p>${escapeHtml(p.description && !/^https?:\/\//i.test(p.description) ? p.description : "Open this portal")}</p>
           <div class="actions">${url ? `<a class="btn primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Open portal ↗</a>` : `<span class="error">Invalid URL</span>`}
           ${currentUser ? `<button class="btn secondary" data-edit="${escapeHtml(p.id)}">Edit</button><button class="btn danger" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}</div>
         </article>`;
