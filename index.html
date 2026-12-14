@@ -1,42 +1,210 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Rishaweb</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Rishaweb Portal</title>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      text-align: center;
-    }
-    .container {
-      padding: 100px 20px;
-    }
-    h1 {
-      font-size: 45px;
-    }
-    p {
-      font-size: 20px;
-    }
-    .card {
-      background: white;
-      color: #333;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 450px;
-      margin: auto;
-    }
+    :root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e5eaf2;--brand:#5546d7;--brand2:#7567f0;--danger:#c03950;--shadow:0 14px 40px rgba(23,32,51,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.top{background:#101827;color:#fff;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#887cff,#5142d3);display:grid;place-items:center;font-weight:900}
+    .top small{display:block;color:#b9c2d3;font-size:12px;font-weight:500}.wrap{max-width:1120px;margin:34px auto;padding:0 18px}
+    .hero{background:linear-gradient(120deg,#24204e,#5546d7 65%,#887cff);color:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+    .hero h1{margin:0 0 7px;font-size:clamp(25px,4vw,36px);letter-spacing:-.7px}.hero p{margin:0;color:#e2e0ff}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 15px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:21px}
+    .search{width:min(100%,310px);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.search:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #5546d71c}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 18px rgba(23,32,51,.035);display:flex;flex-direction:column;min-height:155px}
+    .card h3{margin:0 0 7px;font-size:17px}.card p{margin:0 0 17px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.card .actions{display:flex;gap:8px;margin-top:auto}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700}.primary{background:var(--brand);color:white}.primary:hover{background:#4335bd}.secondary{background:#eef0ff;color:#4438b8}.danger{background:#fff0f2;color:var(--danger)}.ghost{background:#ffffff1c;color:#fff;border:1px solid #ffffff35}
+    .empty,.status{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}.empty{grid-column:1/-1;text-align:center}
+    .adminbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.adminbar .btn{padding:9px 12px}
+    .notice{margin:14px 0;padding:12px 14px;border-radius:12px;background:#fff8e7;color:#785511;border:1px solid #f3dfaa;font-size:13px}
+    .overlay{position:fixed;inset:0;background:#10182799;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}
+    .modal{width:min(100%,440px);background:#fff;border-radius:18px;padding:23px;box-shadow:var(--shadow)}.modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;outline:none}
+    .modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.error{color:var(--danger);font-size:13px;min-height:18px}.footer{text-align:center;color:#8a94a6;font-size:12px;padding:35px 10px}
+    @media(max-width:600px){.top{padding:14px 16px}.wrap{margin:20px auto}.hero{padding:23px 20px}.toolbar{align-items:stretch}.search{width:100%}.adminbar{width:100%}}
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Welcome to Rishaweb!</h1>
-      <p>My Personal Website</p>
-      <p>Welcome to my digital world.</p>
+  <header class="top">
+    <div class="brand"><div class="logo">R</div><div>Rishaweb <small>Portal workspace</small></div></div>
+    <div class="adminbar">
+      <span id="authLabel" style="font-size:12px;color:#cbd3e1">Public access</span>
+      <button id="loginBtn" class="btn ghost">Admin login</button>
+      <button id="addBtn" class="btn ghost" hidden>+ Add portal</button>
+      <button id="logoutBtn" class="btn ghost" hidden>Logout</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Welcome to Rishaweb</h1>
+      <p>Your central place to access important work portals and useful links.</p>
+    </section>
+
+    <div id="configNotice" class="notice" hidden>
+      Setup required: open this file and replace the placeholder values in the <b>firebaseConfig</b> section with the Firebase configuration you saved in Notepad.
+    </div>
+
+    <section class="toolbar">
+      <h2>Available portals</h2>
+      <input id="search" class="search" type="search" placeholder="Search portals..." aria-label="Search portals">
+    </section>
+    <div id="message" class="status" role="status">Connecting to portal database…</div>
+    <section id="portalGrid" class="grid" aria-live="polite"></section>
+    <div class="footer">Rishaweb Portal · Securely powered by Firebase</div>
+  </main>
+
+  <div id="loginModal" class="overlay">
+    <div class="modal">
+      <h2>Admin login</h2>
+      <form id="loginForm">
+        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div id="loginError" class="error"></div>
+        <div class="modalfoot"><button type="button" class="btn secondary" id="cancelLogin">Cancel</button><button class="btn primary" type="submit">Login</button></div>
+      </form>
     </div>
   </div>
+
+  <div id="portalModal" class="overlay">
+    <div class="modal">
+      <h2 id="portalModalTitle">Add portal</h2>
+      <form id="portalForm">
+        <div class="field"><label for="portalName">Portal name</label><input id="portalName" maxlength="80" required placeholder="e.g. Team Dashboard"></div>
+        <div class="field"><label for="portalUrl">Portal URL</label><input id="portalUrl" type="url" required placeholder="https://example.com"></div>
+        <div class="field"><label for="portalDescription">Description (optional)</label><input id="portalDescription" maxlength="160" placeholder="Short description"></div>
+        <div id="portalError" class="error"></div>
+        <div class="modalfoot"><button type="button" class="btn secondary" id="cancelPortal">Cancel</button><button class="btn primary" type="submit">Save portal</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // IMPORTANT: Replace the placeholder values below with your Firebase Web App config from Notepad.
+    const firebaseConfig = {
+  apiKey: "AIzaSyCOzQ_LfaU-6vuSF5EYAStCui3EZ6J1--0",
+  authDomain: "rishaweb-portal.firebaseapp.com",
+  projectId: "rishaweb-portal",
+  storageBucket: "rishaweb-portal.firebasestorage.app",
+  messagingSenderId: "607254444372",
+  appId: "1:607254444372:web:1456f636b20ae018faf0c1",
+  measurementId: "G-5ZZM25VFRX"
+};
+
+    const $ = (id) => document.getElementById(id);
+    const configMissing = Object.values(firebaseConfig).some(v => String(v).startsWith("PASTE_"));
+    let auth, db, currentUser = null, editingId = null, portals = [];
+
+    const showMessage = (msg) => { $("message").textContent = msg; $("message").hidden = !msg; };
+    const safeUrl = (raw) => {
+      try { const u = new URL(raw); return ["https:", "http:"].includes(u.protocol) ? u.href : null; }
+      catch { return null; }
+    };
+    const escapeHtml = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function render() {
+      const term = $("search").value.trim().toLowerCase();
+      const visible = portals.filter(p => p.active !== false && (`${p.name||""} ${p.description||""}`).toLowerCase().includes(term));
+      $("portalGrid").innerHTML = visible.length ? visible.map(p => {
+        const url = safeUrl(p.url || "");
+        return `<article class="card">
+          <h3>${escapeHtml(p.name || "Untitled portal")}</h3>
+          <p>${escapeHtml(p.description || p.url || "Open this portal")}</p>
+          <div class="actions">${url ? `<a class="btn primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Open portal ↗</a>` : `<span class="error">Invalid URL</span>`}
+          ${currentUser ? `<button class="btn secondary" data-edit="${escapeHtml(p.id)}">Edit</button><button class="btn danger" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}</div>
+        </article>`;
+      }).join("") : `<div class="empty">No active portals found yet.</div>`;
+      $("portalGrid").querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openEdit(b.dataset.edit)));
+      $("portalGrid").querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", () => removePortal(b.dataset.delete)));
+    }
+
+    async function loadPortals() {
+      showMessage("Loading portals…");
+      try {
+        const snap = await getDocs(query(collection(db, "portals"), orderBy("name")));
+        portals = snap.docs.map(d => ({id:d.id, ...d.data()}));
+        showMessage("");
+        render();
+      } catch (e) {
+        console.error(e);
+        showMessage("Could not load portals. Check Firestore rules and the portals collection. " + e.message);
+      }
+    }
+
+    function updateAuthUI() {
+      $("authLabel").textContent = currentUser ? "Signed in as admin" : "Public access";
+      $("loginBtn").hidden = !!currentUser;
+      $("addBtn").hidden = !currentUser;
+      $("logoutBtn").hidden = !currentUser;
+      render();
+    }
+
+    function openPortalModal(portal=null) {
+      editingId = portal?.id || null;
+      $("portalModalTitle").textContent = editingId ? "Edit portal" : "Add portal";
+      $("portalName").value = portal?.name || "";
+      $("portalUrl").value = portal?.url || "";
+      $("portalDescription").value = portal?.description || "";
+      $("portalError").textContent = "";
+      $("portalModal").classList.add("show");
+    }
+    function closePortalModal() { $("portalModal").classList.remove("show"); editingId=null; }
+    function openEdit(id) { const p=portals.find(x=>x.id===id); if(p) openPortalModal(p); }
+
+    async function removePortal(id) {
+      const p = portals.find(x=>x.id===id);
+      if (!p || !confirm(`Delete "${p.name}"?`)) return;
+      try { await deleteDoc(doc(db,"portals",id)); await loadPortals(); }
+      catch(e) { alert("Delete failed: " + e.message); }
+    }
+
+    $("search").addEventListener("input", render);
+    $("loginBtn").addEventListener("click", () => $("loginModal").classList.add("show"));
+    $("cancelLogin").addEventListener("click", () => $("loginModal").classList.remove("show"));
+    $("addBtn").addEventListener("click", () => openPortalModal());
+    $("cancelPortal").addEventListener("click", closePortalModal);
+    $("logoutBtn").addEventListener("click", async () => { try { await signOut(auth); } catch(e) { alert(e.message); } });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); $("loginError").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+        $("loginModal").classList.remove("show"); $("loginForm").reset();
+      } catch(err) { $("loginError").textContent = "Login failed: " + err.message; }
+    });
+
+    $("portalForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); $("portalError").textContent = "";
+      if (!currentUser) { $("portalError").textContent = "Please sign in as admin."; return; }
+      const url = safeUrl($("portalUrl").value.trim());
+      if (!url) { $("portalError").textContent = "Please enter a valid http:// or https:// URL."; return; }
+      const data = { name:$("portalName").value.trim(), url, description:$("portalDescription").value.trim(), active:true, updatedAt:new Date().toISOString() };
+      try {
+        if (editingId) await updateDoc(doc(db,"portals",editingId), data);
+        else await addDoc(collection(db,"portals"), {...data, createdAt:new Date().toISOString()});
+        closePortalModal(); await loadPortals();
+      } catch(err) { $("portalError").textContent = "Save failed: " + err.message; }
+    });
+
+    if (configMissing) {
+      $("configNotice").hidden = false;
+      showMessage("Firebase setup is not complete yet. Add your Firebase Web App configuration in this file, then commit the update to GitHub.");
+    } else {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app); db = getFirestore(app);
+        onAuthStateChanged(auth, async (user) => { currentUser=user; updateAuthUI(); await loadPortals(); });
+      } catch(e) {
+        console.error(e); showMessage("Firebase initialization error: " + e.message);
+      }
+    }
+  </script>
 </body>
 </html>
