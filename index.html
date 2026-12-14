@@ -3,213 +3,867 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#080d1b">
+
   <title>Rishaweb Portal</title>
+  <meta name="description" content="Rishaweb Portal - Your smart workspace to explore, connect and access important work portals.">
+
+  <!-- Saisha logo: website tab icon and mobile icon -->
+  <link rel="icon" type="image/jpeg" href="saish-logo.jpeg?v=2">
+  <link rel="shortcut icon" type="image/jpeg" href="saish-logo.jpeg?v=2">
+  <link rel="apple-touch-icon" href="saish-logo.jpeg?v=2">
+
   <style>
-    :root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e5eaf2;--brand:#5546d7;--brand2:#7567f0;--danger:#c03950;--shadow:0 14px 40px rgba(23,32,51,.08)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    button,input{font:inherit}button{cursor:pointer}.top{background:#101827;color:#fff;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#887cff,#5142d3);display:grid;place-items:center;font-weight:900}
-    .top small{display:block;color:#b9c2d3;font-size:12px;font-weight:500}.wrap{max-width:1120px;margin:34px auto;padding:0 18px}
-    .hero{background:linear-gradient(120deg,#24204e,#5546d7 65%,#887cff);color:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow)}
-    .hero h1{margin:0 0 7px;font-size:clamp(25px,4vw,36px);letter-spacing:-.7px}.hero p{margin:0;color:#e2e0ff}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 15px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:21px}
-    .search{width:min(100%,310px);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.search:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #5546d71c}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 18px rgba(23,32,51,.035);display:flex;flex-direction:column;min-height:155px}
-    .card h3{margin:0 0 7px;font-size:17px}.card p{margin:0 0 17px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.card .actions{display:flex;gap:8px;margin-top:auto}
-    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700}.primary{background:var(--brand);color:white}.primary:hover{background:#4335bd}.secondary{background:#eef0ff;color:#4438b8}.danger{background:#fff0f2;color:var(--danger)}.ghost{background:#ffffff1c;color:#fff;border:1px solid #ffffff35}
-    .empty,.status{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}.empty{grid-column:1/-1;text-align:center}
-    .adminbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.adminbar .btn{padding:9px 12px}
-    .notice{margin:14px 0;padding:12px 14px;border-radius:12px;background:#fff8e7;color:#785511;border:1px solid #f3dfaa;font-size:13px}
-    .overlay{position:fixed;inset:0;background:#10182799;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}
-    .modal{width:min(100%,440px);background:#fff;border-radius:18px;padding:23px;box-shadow:var(--shadow)}.modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;outline:none}
-    .modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.error{color:var(--danger);font-size:13px;min-height:18px}.footer{text-align:center;color:#8a94a6;font-size:12px;padding:35px 10px}
-    @media(max-width:600px){.top{padding:14px 16px}.wrap{margin:20px auto}.hero{padding:23px 20px}.toolbar{align-items:stretch}.search{width:100%}.adminbar{width:100%}}
+    :root {
+      --bg:#080d1b;
+      --panel:#111a2d;
+      --panel2:#17233a;
+      --text:#f4f7ff;
+      --muted:#9baac5;
+      --line:#263653;
+      --purple:#8b5cf6;
+      --blue:#38bdf8;
+      --pink:#ec4899;
+      --danger:#fb7185;
+      --shadow:0 15px 45px #0007;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, #39216b55, transparent 35%),
+        radial-gradient(ellipse at 90% 15%, #07598544, transparent 32%),
+        var(--bg);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+    }
+
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+
+    .top {
+      min-height:76px;
+      padding:14px 5%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
+      background:#0b1222eF;
+      border-bottom:1px solid #263653;
+      box-shadow:0 8px 30px #0004;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      font-size:21px;
+      font-weight:850;
+      letter-spacing:.3px;
+    }
+
+    .logo {
+      width:48px;
+      height:48px;
+      flex-shrink:0;
+      border-radius:50%;
+      padding:3px;
+      background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue));
+      box-shadow:0 0 18px #a855f799;
+      overflow:hidden;
+    }
+
+    .logo img {
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid #111a2d;
+    }
+
+    .brand small {
+      display:block;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:1.5px;
+      margin-top:2px;
+    }
+
+    .adminbar {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      flex-wrap:wrap;
+    }
+
+    #authLabel {
+      color:#a9bad6;
+      font-size:12px;
+      margin-right:5px;
+    }
+
+    .btn {
+      border:1px solid transparent;
+      border-radius:10px;
+      padding:10px 15px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn:hover {
+      transform:translateY(-2px);
+      filter:brightness(1.12);
+    }
+
+    .primary {
+      color:white;
+      background:linear-gradient(110deg,#7c3aed,#2563eb);
+      box-shadow:0 5px 18px #6d28d955;
+    }
+
+    .secondary {
+      color:#d9caff;
+      background:#39276b;
+      border-color:#7652c7;
+    }
+
+    .danger {
+      color:#fecdd3;
+      background:#4c1d2b;
+      border-color:#9f314d;
+    }
+
+    .ghost {
+      color:#e7edff;
+      background:#17243a;
+      border-color:#344866;
+    }
+
+    .wrap {
+      width:min(1160px,92%);
+      margin:35px auto;
+    }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      padding:38px;
+      border:1px solid #6244a5;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at 85% 20%,#38bdf833,transparent 30%),
+        linear-gradient(125deg,#21143f,#14294c 65%,#111a2d);
+      box-shadow:0 18px 55px #0006, inset 0 1px 0 #ffffff18;
+    }
+
+    .hero:after {
+      content:"✦";
+      position:absolute;
+      right:45px;
+      top:15px;
+      color:#c4b5fd;
+      font-size:100px;
+      opacity:.13;
+    }
+
+    .hero-tag {
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:30px;
+      color:#e9d5ff;
+      background:#8b5cf633;
+      border:1px solid #a78bfa66;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .hero h1 {
+      margin:15px 0 8px;
+      font-size:clamp(28px,5vw,43px);
+      letter-spacing:-1px;
+    }
+
+    .hero h1 span {
+      background:linear-gradient(90deg,#c4b5fd,#67e8f9,#f9a8d4);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p {
+      margin:0;
+      max-width:650px;
+      color:#c5d2e9;
+      line-height:1.8;
+    }
+
+    .hero-bottom {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .hero-pill {
+      color:#dbeafe;
+      background:#ffffff12;
+      border:1px solid #ffffff24;
+      border-radius:9px;
+      padding:8px 12px;
+      font-size:12px;
+    }
+
+    .toolbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
+      margin:32px 0 17px;
+    }
+
+    .toolbar h2 {
+      margin:0;
+      font-size:22px;
+    }
+
+    .toolbar h2 span { color:#a78bfa; }
+
+    .search {
+      width:min(100%,320px);
+      padding:12px 15px;
+      color:white;
+      background:#111a2d;
+      border:1px solid #344866;
+      border-radius:12px;
+      outline:none;
+    }
+
+    .search::placeholder { color:#8293b1; }
+
+    .search:focus,
+    input:focus {
+      border-color:var(--blue);
+      box-shadow:0 0 0 3px #38bdf822;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+      gap:17px;
+    }
+
+    .card {
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:185px;
+      padding:21px;
+      border:1px solid #293d5e;
+      border-radius:18px;
+      background:linear-gradient(145deg,#17243a,#10192b);
+      box-shadow:0 8px 25px #0004,inset 0 1px 0 #ffffff0b;
+      transition:.25s ease;
+    }
+
+    .card:before {
+      content:"";
+      position:absolute;
+      top:0;
+      left:20px;
+      right:20px;
+      height:2px;
+      background:linear-gradient(90deg,var(--purple),var(--blue),var(--pink));
+      opacity:.8;
+    }
+
+    .card:hover {
+      transform:translateY(-5px);
+      border-color:#8060d6;
+      box-shadow:0 15px 35px #0006,0 0 20px #8b5cf622;
+    }
+
+    .card-icon {
+      display:grid;
+      place-items:center;
+      width:40px;
+      height:40px;
+      margin-bottom:13px;
+      border-radius:12px;
+      color:#d8c7ff;
+      background:linear-gradient(135deg,#7139c755,#2563eb44);
+      border:1px solid #8b5cf655;
+      font-size:19px;
+    }
+
+    .card h3 {
+      margin:0 0 7px;
+      font-size:17px;
+      overflow-wrap:anywhere;
+    }
+
+    .card p {
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      overflow-wrap:anywhere;
+    }
+
+    .card .actions {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:auto;
+    }
+
+    .card .btn {
+      padding:9px 12px;
+      font-size:12px;
+    }
+
+    .empty,.status {
+      padding:19px;
+      color:var(--muted);
+      background:#111a2d;
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+
+    .empty {
+      grid-column:1/-1;
+      text-align:center;
+    }
+
+    .notice {
+      margin:15px 0;
+      padding:13px;
+      color:#fde68a;
+      background:#713f122e;
+      border:1px solid #a16207;
+      border-radius:12px;
+      font-size:13px;
+    }
+
+    .footer {
+      margin-top:50px;
+      padding:25px 10px;
+      text-align:center;
+      color:#7183a2;
+      border-top:1px solid #263653;
+      font-size:12px;
+    }
+
+    .footer span { color:#c4b5fd; }
+
+    .overlay {
+      position:fixed;
+      inset:0;
+      z-index:10;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:#020617cc;
+      backdrop-filter:blur(8px);
+    }
+
+    .overlay.show { display:flex; }
+
+    .modal {
+      width:min(100%,450px);
+      padding:25px;
+      color:var(--text);
+      background:linear-gradient(145deg,#1a2942,#101827);
+      border:1px solid #52658a;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .modal h2 { margin:0 0 17px; }
+
+    .field { margin:13px 0; }
+
+    .field label {
+      display:block;
+      margin-bottom:6px;
+      color:#cbd5e1;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .field input {
+      width:100%;
+      padding:12px;
+      color:white;
+      background:#0b1425;
+      border:1px solid #344866;
+      border-radius:10px;
+      outline:none;
+    }
+
+    .field input::placeholder { color:#64748b; }
+
+    .modalfoot {
+      display:flex;
+      justify-content:flex-end;
+      gap:9px;
+      margin-top:20px;
+    }
+
+    .error {
+      min-height:18px;
+      color:var(--danger);
+      font-size:13px;
+    }
+
+    [hidden] { display:none !important; }
+
+    @media(max-width:600px) {
+      .top { padding:13px 4%; }
+      .brand { font-size:18px; }
+      .logo { width:43px;height:43px; }
+      .adminbar { width:100%; }
+      .wrap { margin:22px auto; }
+      .hero { padding:25px 21px; }
+      .hero:after { right:12px;font-size:70px; }
+      .toolbar { align-items:stretch; }
+      .search { width:100%; }
+      .grid { grid-template-columns:1fr; }
+    }
   </style>
 </head>
+
 <body>
+
   <header class="top">
     <div class="brand">
-  <div class="logo" style="overflow:hidden;padding:0;box-shadow:0 0 15px #ff4da6;">
-    <img src="saish-logo.jpeg" alt="Saisha" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">
-  </div>
-  <div>Rishaweb <small>Explore • Connect • Grow</small></div>
-</div>
+      <div class="logo">
+        <img src="saish-logo.jpeg" alt="Saisha Logo">
+      </div>
+      <div>
+        Rishaweb
+        <small>EXPLORE • CONNECT • GROW</small>
+      </div>
+    </div>
+
     <div class="adminbar">
-      <span id="authLabel" style="font-size:12px;color:#cbd3e1">Public access</span>
-      <button id="loginBtn" class="btn ghost">Admin login</button>
-      <button id="addBtn" class="btn ghost" hidden>+ Add portal</button>
+      <span id="authLabel">Public access</span>
+      <button id="loginBtn" class="btn ghost">Admin Login</button>
+      <button id="addBtn" class="btn primary" hidden>+ Add Portal</button>
       <button id="logoutBtn" class="btn ghost" hidden>Logout</button>
     </div>
   </header>
 
   <main class="wrap">
+
     <section class="hero">
-      <h1>Welcome to Rishaweb</h1>
-      <p>Your central place to access important work portals and useful links.</p>
+      <span class="hero-tag">YOUR DIGITAL WORKSPACE</span>
+      <h1>Welcome to <span>Rishaweb</span></h1>
+      <p>
+        One smart place for all your important work portals.
+        Explore your workspace, connect with useful tools
+        and make your daily work easier.
+      </p>
+
+      <div class="hero-bottom">
+        <span class="hero-pill">✦ Smart Workspace</span>
+        <span class="hero-pill">✦ Easy Access</span>
+        <span class="hero-pill">✦ Work Together</span>
+      </div>
     </section>
 
     <div id="configNotice" class="notice" hidden>
-      Setup required: open this file and replace the placeholder values in the <b>firebaseConfig</b> section with the Firebase configuration you saved in Notepad.
+      Firebase setup required. Please check your Firebase configuration.
     </div>
 
     <section class="toolbar">
-      <h2>Available portals</h2>
-      <input id="search" class="search" type="search" placeholder="Search portals..." aria-label="Search portals">
+      <h2>Available <span>Portals</span></h2>
+      <input
+        id="search"
+        class="search"
+        type="search"
+        placeholder="⌕ Search your portals..."
+        aria-label="Search portals">
     </section>
-    <div id="message" class="status" role="status">Connecting to portal database…</div>
+
+    <div id="message" class="status" role="status">
+      Connecting to portal database...
+    </div>
+
     <section id="portalGrid" class="grid" aria-live="polite"></section>
-    <div class="footer">Rishaweb Portal · Securely powered by Firebase</div>
+
+    <footer class="footer">
+      © 2026 <span>Rishaweb Portal</span> · Explore • Connect • Grow
+    </footer>
+
   </main>
 
+  <!-- ADMIN LOGIN -->
   <div id="loginModal" class="overlay">
     <div class="modal">
-      <h2>Admin login</h2>
+      <h2>Admin Login</h2>
+
       <form id="loginForm">
-        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+
         <div id="loginError" class="error"></div>
-        <div class="modalfoot"><button type="button" class="btn secondary" id="cancelLogin">Cancel</button><button class="btn primary" type="submit">Login</button></div>
+
+        <div class="modalfoot">
+          <button type="button" class="btn secondary" id="cancelLogin">Cancel</button>
+          <button class="btn primary" type="submit">Login</button>
+        </div>
       </form>
     </div>
   </div>
 
+  <!-- ADD / EDIT PORTAL -->
   <div id="portalModal" class="overlay">
     <div class="modal">
-      <h2 id="portalModalTitle">Add portal</h2>
+      <h2 id="portalModalTitle">Add Portal</h2>
+
       <form id="portalForm">
-        <div class="field"><label for="portalName">Portal name</label><input id="portalName" maxlength="80" required placeholder="e.g. Team Dashboard"></div>
-        <div class="field"><label for="portalUrl">Portal URL</label><input id="portalUrl" type="url" required placeholder="https://example.com"></div>
-        <div class="field"><label for="portalDescription">Description (optional)</label><input id="portalDescription" maxlength="160" placeholder="Short description"></div>
+        <div class="field">
+          <label for="portalName">Portal Name</label>
+          <input id="portalName" maxlength="80" required placeholder="e.g. Team Dashboard">
+        </div>
+
+        <div class="field">
+          <label for="portalUrl">Portal URL</label>
+          <input id="portalUrl" type="url" required placeholder="https://example.com">
+        </div>
+
+        <div class="field">
+          <label for="portalDescription">Description</label>
+          <input id="portalDescription" maxlength="160" placeholder="Short description">
+        </div>
+
         <div id="portalError" class="error"></div>
-        <div class="modalfoot"><button type="button" class="btn secondary" id="cancelPortal">Cancel</button><button class="btn primary" type="submit">Save portal</button></div>
+
+        <div class="modalfoot">
+          <button type="button" class="btn secondary" id="cancelPortal">Cancel</button>
+          <button class="btn primary" type="submit">Save Portal</button>
+        </div>
       </form>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // IMPORTANT: Replace the placeholder values below with your Firebase Web App config from Notepad.
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // YOUR FIREBASE CONFIGURATION
     const firebaseConfig = {
-  apiKey: "AIzaSyCOzQ_LfaU-6vuSF5EYAStCui3EZ6J1--0",
-  authDomain: "rishaweb-portal.firebaseapp.com",
-  projectId: "rishaweb-portal",
-  storageBucket: "rishaweb-portal.firebasestorage.app",
-  messagingSenderId: "607254444372",
-  appId: "1:607254444372:web:1456f636b20ae018faf0c1",
-  measurementId: "G-5ZZM25VFRX"
-};
-
-    const $ = (id) => document.getElementById(id);
-    const configMissing = Object.values(firebaseConfig).some(v => String(v).startsWith("PASTE_"));
-    let auth, db, currentUser = null, editingId = null, portals = [];
-
-    const showMessage = (msg) => { $("message").textContent = msg; $("message").hidden = !msg; };
-    const safeUrl = (raw) => {
-      try { const u = new URL(raw); return ["https:", "http:"].includes(u.protocol) ? u.href : null; }
-      catch { return null; }
+      apiKey: "AIzaSyCOzQ_LfaU-6vuSF5EYAStCui3EZ6J1--0",
+      authDomain: "rishaweb-portal.firebaseapp.com",
+      projectId: "rishaweb-portal",
+      storageBucket: "rishaweb-portal.firebasestorage.app",
+      messagingSenderId: "607254444372",
+      appId: "1:607254444372:web:1456f636b20ae018faf0c1",
+      measurementId: "G-5ZZM25VFRX"
     };
-    const escapeHtml = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    const $ = id => document.getElementById(id);
+
+    let auth;
+    let db;
+    let currentUser = null;
+    let editingId = null;
+    let portals = [];
+
+    const showMessage = msg => {
+      $("message").textContent = msg;
+      $("message").hidden = !msg;
+    };
+
+    const safeUrl = raw => {
+      try {
+        const u = new URL(raw);
+        return ["https:", "http:"].includes(u.protocol) ? u.href : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const escapeHtml = (s = "") =>
+      String(s).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      }[c]));
 
     function render() {
       const term = $("search").value.trim().toLowerCase();
-      const visible = portals.filter(p => p.active !== false && (`${p.name||""} ${p.description||""}`).toLowerCase().includes(term));
-      $("portalGrid").innerHTML = visible.length ? visible.map(p => {
-        const url = safeUrl(p.url || "");
-        return `<article class="card">
-          <h3>${escapeHtml(p.name || "Untitled portal")}</h3>
-          <p>${escapeHtml(p.description && !/^https?:\/\//i.test(p.description) ? p.description : "Click below to access this portal")}</p>
-          <div class="actions">${url ? `<a class="btn primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Open portal ↗</a>` : `<span class="error">Invalid URL</span>`}
-          ${currentUser ? `<button class="btn secondary" data-edit="${escapeHtml(p.id)}">Edit</button><button class="btn danger" data-delete="${escapeHtml(p.id)}">Delete</button>` : ""}</div>
-        </article>`;
-      }).join("") : `<div class="empty">No active portals found yet.</div>`;
-      $("portalGrid").querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openEdit(b.dataset.edit)));
-      $("portalGrid").querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", () => removePortal(b.dataset.delete)));
+
+      const visible = portals.filter(p =>
+        p.active !== false &&
+        (`${p.name || ""} ${p.description || ""}`)
+          .toLowerCase().includes(term)
+      );
+
+      $("portalGrid").innerHTML = visible.length
+        ? visible.map(p => {
+            const url = safeUrl(p.url || "");
+
+            return `
+              <article class="card">
+                <div class="card-icon">✦</div>
+
+                <h3>${escapeHtml(p.name || "Untitled Portal")}</h3>
+
+                <p>
+                  ${escapeHtml(
+                    p.description && !/^https?:\/\//i.test(p.description)
+                    ? p.description
+                    : "Click below to access this portal."
+                  )}
+                </p>
+
+                <div class="actions">
+                  ${
+                    url
+                    ? `<a class="btn primary"
+                         href="${escapeHtml(url)}"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                         Open Portal ↗
+                       </a>`
+                    : `<span class="error">Invalid URL</span>`
+                  }
+
+                  ${
+                    currentUser
+                    ? `<button class="btn secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
+                       <button class="btn danger" data-delete="${escapeHtml(p.id)}">Delete</button>`
+                    : ""
+                  }
+                </div>
+              </article>
+            `;
+          }).join("")
+        : `<div class="empty">✦ No active portals found yet.</div>`;
+
+      $("portalGrid").querySelectorAll("[data-edit]").forEach(b => {
+        b.addEventListener("click", () => openEdit(b.dataset.edit));
+      });
+
+      $("portalGrid").querySelectorAll("[data-delete]").forEach(b => {
+        b.addEventListener("click", () => removePortal(b.dataset.delete));
+      });
     }
 
     async function loadPortals() {
-      showMessage("Loading portals…");
+      showMessage("Loading portals...");
+
       try {
-        const snap = await getDocs(query(collection(db, "portals"), orderBy("name")));
-        portals = snap.docs.map(d => ({id:d.id, ...d.data()}));
+        const snap = await getDocs(
+          query(collection(db, "portals"), orderBy("name"))
+        );
+
+        portals = snap.docs.map(d => ({
+          id: d.id,
+          ...d.data()
+        }));
+
         showMessage("");
         render();
+
       } catch (e) {
         console.error(e);
-        showMessage("Could not load portals. Check Firestore rules and the portals collection. " + e.message);
+        showMessage(
+          "Could not load portals. Check Firestore rules and portals collection. " + e.message
+        );
       }
     }
 
     function updateAuthUI() {
-      $("authLabel").textContent = currentUser ? "Signed in as admin" : "Public access";
+      $("authLabel").textContent =
+        currentUser ? "Signed in as Admin" : "Public access";
+
       $("loginBtn").hidden = !!currentUser;
       $("addBtn").hidden = !currentUser;
       $("logoutBtn").hidden = !currentUser;
+
       render();
     }
 
-    function openPortalModal(portal=null) {
+    function openPortalModal(portal = null) {
       editingId = portal?.id || null;
-      $("portalModalTitle").textContent = editingId ? "Edit portal" : "Add portal";
+
+      $("portalModalTitle").textContent =
+        editingId ? "Edit Portal" : "Add Portal";
+
       $("portalName").value = portal?.name || "";
       $("portalUrl").value = portal?.url || "";
       $("portalDescription").value = portal?.description || "";
       $("portalError").textContent = "";
+
       $("portalModal").classList.add("show");
     }
-    function closePortalModal() { $("portalModal").classList.remove("show"); editingId=null; }
-    function openEdit(id) { const p=portals.find(x=>x.id===id); if(p) openPortalModal(p); }
+
+    function closePortalModal() {
+      $("portalModal").classList.remove("show");
+      editingId = null;
+    }
+
+    function openEdit(id) {
+      const p = portals.find(x => x.id === id);
+      if (p) openPortalModal(p);
+    }
 
     async function removePortal(id) {
-      const p = portals.find(x=>x.id===id);
+      const p = portals.find(x => x.id === id);
+
       if (!p || !confirm(`Delete "${p.name}"?`)) return;
-      try { await deleteDoc(doc(db,"portals",id)); await loadPortals(); }
-      catch(e) { alert("Delete failed: " + e.message); }
+
+      try {
+        await deleteDoc(doc(db, "portals", id));
+        await loadPortals();
+      } catch (e) {
+        alert("Delete failed: " + e.message);
+      }
     }
 
     $("search").addEventListener("input", render);
-    $("loginBtn").addEventListener("click", () => $("loginModal").classList.add("show"));
-    $("cancelLogin").addEventListener("click", () => $("loginModal").classList.remove("show"));
-    $("addBtn").addEventListener("click", () => openPortalModal());
+
+    $("loginBtn").addEventListener("click", () => {
+      $("loginModal").classList.add("show");
+    });
+
+    $("cancelLogin").addEventListener("click", () => {
+      $("loginModal").classList.remove("show");
+    });
+
+    $("addBtn").addEventListener("click", () => {
+      openPortalModal();
+    });
+
     $("cancelPortal").addEventListener("click", closePortalModal);
-    $("logoutBtn").addEventListener("click", async () => { try { await signOut(auth); } catch(e) { alert(e.message); } });
 
-    $("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); $("loginError").textContent = "";
+    $("logoutBtn").addEventListener("click", async () => {
       try {
-        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-        $("loginModal").classList.remove("show"); $("loginForm").reset();
-      } catch(err) { $("loginError").textContent = "Login failed: " + err.message; }
-    });
-
-    $("portalForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); $("portalError").textContent = "";
-      if (!currentUser) { $("portalError").textContent = "Please sign in as admin."; return; }
-      const url = safeUrl($("portalUrl").value.trim());
-      if (!url) { $("portalError").textContent = "Please enter a valid http:// or https:// URL."; return; }
-      const data = { name:$("portalName").value.trim(), url, description:$("portalDescription").value.trim(), active:true, updatedAt:new Date().toISOString() };
-      try {
-        if (editingId) await updateDoc(doc(db,"portals",editingId), data);
-        else await addDoc(collection(db,"portals"), {...data, createdAt:new Date().toISOString()});
-        closePortalModal(); await loadPortals();
-      } catch(err) { $("portalError").textContent = "Save failed: " + err.message; }
-    });
-
-    if (configMissing) {
-      $("configNotice").hidden = false;
-      showMessage("Firebase setup is not complete yet. Add your Firebase Web App configuration in this file, then commit the update to GitHub.");
-    } else {
-      try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app); db = getFirestore(app);
-        onAuthStateChanged(auth, async (user) => { currentUser=user; updateAuthUI(); await loadPortals(); });
-      } catch(e) {
-        console.error(e); showMessage("Firebase initialization error: " + e.message);
+        await signOut(auth);
+      } catch (e) {
+        alert(e.message);
       }
+    });
+
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          $("email").value.trim(),
+          $("password").value
+        );
+
+        $("loginModal").classList.remove("show");
+        $("loginForm").reset();
+
+      } catch (err) {
+        $("loginError").textContent = "Login failed: " + err.message;
+      }
+    });
+
+    $("portalForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("portalError").textContent = "";
+
+      if (!currentUser) {
+        $("portalError").textContent = "Please sign in as admin.";
+        return;
+      }
+
+      const url = safeUrl($("portalUrl").value.trim());
+
+      if (!url) {
+        $("portalError").textContent =
+          "Please enter a valid http:// or https:// URL.";
+        return;
+      }
+
+      const data = {
+        name: $("portalName").value.trim(),
+        url,
+        description: $("portalDescription").value.trim(),
+        active: true,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        if (editingId) {
+          await updateDoc(doc(db, "portals", editingId), data);
+        } else {
+          await addDoc(collection(db, "portals"), {
+            ...data,
+            createdAt: new Date().toISOString()
+          });
+        }
+
+        closePortalModal();
+        await loadPortals();
+
+      } catch (err) {
+        $("portalError").textContent = "Save failed: " + err.message;
+      }
+    });
+
+    // CONNECT FIREBASE
+    try {
+      const app = initializeApp(firebaseConfig);
+
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      onAuthStateChanged(auth, async user => {
+        currentUser = user;
+        updateAuthUI();
+        await loadPortals();
+      });
+
+    } catch (e) {
+      console.error(e);
+      showMessage("Firebase initialization error: " + e.message);
     }
   </script>
+
 </body>
 </html>
