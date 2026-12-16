@@ -602,12 +602,7 @@ button{cursor:pointer}
   </div>
 
   <div class="viewerbuttons">
-
-   <button id="copyCurrentLink" class="btn secondary" type="button">
-    Copy Link
-   </button>
-
-   <button id="openCurrentNewTab" class="btn secondary" type="button">
+<button id="openCurrentNewTab" class="btn secondary" type="button">
     New Tab ↗
    </button>
 
@@ -867,60 +862,9 @@ function closePortal() {
 }
 
 
-/* COPY LINK */
-
-async function copyLink(url, button) {
-
- if (!url) return;
-
- const original = button.textContent;
-
- try {
-
-  await navigator.clipboard.writeText(url);
-
-  button.textContent = "Copied ✓";
-
- } catch {
-
-  const field = document.createElement("textarea");
-
-  field.value = url;
-
-  field.style.position = "fixed";
-
-  field.style.opacity = "0";
-
-  document.body.appendChild(field);
-
-  field.select();
-
-  const ok = document.execCommand("copy");
-
-  field.remove();
-
-  button.textContent = ok ? "Copied ✓" : "Copy failed";
-
- }
-
- setTimeout(() => {
-
-  button.textContent = original;
-
- }, 1600);
-
-}
-
-
 /* VIEWER BUTTONS */
 
 $("closeViewer").addEventListener("click", closePortal);
-
-$("copyCurrentLink").addEventListener("click", () => {
-
- copyLink(currentPortalUrl, $("copyCurrentLink"));
-
-});
 
 $("openCurrentNewTab").addEventListener("click", () => {
 
@@ -991,14 +935,7 @@ function render() {
       ? `<button class="btn primary" type="button" data-open="${escapeHtml(p.id)}">Open Here ↗</button>`
       : `<span class="error">Invalid URL</span>`
      }
-
-     ${
-      url
-      ? `<button class="btn secondary" type="button" data-copy="${escapeHtml(p.id)}">Copy Link</button>`
-      : ""
-     }
-
-     ${
+${
       url
       ? `<a class="btn secondary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">New Tab ↗</a>`
       : ""
@@ -1035,22 +972,7 @@ function render() {
   });
 
  });
-
-
- $("portalGrid").querySelectorAll("[data-copy]").forEach(b => {
-
-  b.addEventListener("click", () => {
-
-   const p = portals.find(x => x.id === b.dataset.copy);
-
-   if (p) copyLink(p.url, b);
-
-  });
-
- });
-
-
- $("portalGrid").querySelectorAll("[data-edit]").forEach(b => {
+$("portalGrid").querySelectorAll("[data-edit]").forEach(b => {
 
   b.addEventListener("click", () => {
 
