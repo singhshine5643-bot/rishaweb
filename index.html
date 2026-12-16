@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171039">
 
-<!-- SAISHA PNG LOGO -->
-<link rel="icon" type="image/png" href="./saish-logo.png">
-<link rel="shortcut icon" type="image/png" href="./saish-logo.png">
-<link rel="apple-touch-icon" href="./saish-logo.png">
+<!-- ITMAC INFOCOM 4K LOGO -->
+<link rel="icon" type="image/png" href="./itmac-infocom-logo-4k.png">
+<link rel="shortcut icon" type="image/png" href="./itmac-infocom-logo-4k.png">
+<link rel="apple-touch-icon" href="./itmac-infocom-logo-4k.png">
 
-<title>Rishaweb Portal</title>
+<title>ITMAC INFOCOM | Portal</title>
 
 <style>
 :root{
  --bg:#eef0fa;
- --brand:#5546d7;
- --brand2:#887cff;
+ --brand:#0877bd;
+ --brand2:#32a9df;
  --ink:#172033;
  --muted:#69758a;
  --line:#e5eaf2;
@@ -40,7 +40,7 @@ body{
  position:sticky;
  top:0;
  z-index:12;
- background:linear-gradient(135deg,#100d2d,#30206c,#17152d);
+ background:linear-gradient(135deg,#071b32,#073f70,#08233f);
  color:white;
  padding:17px 24px;
  display:flex;
@@ -68,13 +68,13 @@ body{
 }
 
 .logo{
- width:48px;
- height:48px;
- min-width:48px;
- border-radius:50%;
+ width:118px;
+ height:62px;
+ min-width:118px;
+ border-radius:8px;
  overflow:hidden;
  background:#fff;
- box-shadow:0 0 20px #ff4da680;
+ box-shadow:0 0 18px #1686c655;
  transition:.5s;
  display:flex;
  align-items:center;
@@ -113,7 +113,7 @@ button{cursor:pointer}
 .toolbar h2{
  margin:0;
  font-size:22px;
- color:#292052;
+ color:#123d5c;
 }
 
 .search{
@@ -172,7 +172,7 @@ button{cursor:pointer}
 
 .card h3{
  margin:0 0 9px;
- color:#30206c;
+ color:#075b91;
  font-size:19px;
  font-weight:800;
  overflow-wrap:anywhere;
@@ -240,6 +240,58 @@ button{cursor:pointer}
 
 .adminbar .btn{padding:9px 13px}
 
+/* THREE-LINE MENU */
+.menu-wrap{
+ position:relative;
+ margin-left:auto;
+}
+.menu-toggle{
+ width:46px;
+ height:42px;
+ border:1px solid #ffffff55;
+ border-radius:12px;
+ background:#ffffff12;
+ color:#fff;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ cursor:pointer;
+ transition:background .2s,transform .2s;
+}
+.menu-toggle:hover{background:#ffffff25;transform:translateY(-1px)}
+.menu-toggle span{
+ display:block;
+ width:21px;
+ height:2px;
+ border-radius:2px;
+ background:#fff;
+}
+.menu-panel{
+ position:absolute;
+ top:calc(100% + 12px);
+ right:0;
+ width:220px;
+ padding:12px;
+ display:none;
+ flex-direction:column;
+ gap:9px;
+ background:linear-gradient(145deg,#0b2945,#075080);
+ border:1px solid #ffffff30;
+ border-radius:16px;
+ box-shadow:0 18px 45px #071b3266;
+}
+.menu-panel.open{display:flex}
+.menu-panel #authLabel{
+ display:block;
+ padding:9px 10px;
+ color:#d8eaff!important;
+ font-size:13px!important;
+ border-bottom:1px solid #ffffff25;
+}
+.menu-panel .btn{width:100%;justify-content:center}
+
 .status,.empty{
  background:#fff;
  border:1px solid var(--line);
@@ -300,7 +352,7 @@ button{cursor:pointer}
 
 .modal h2{
  margin:0 0 18px;
- color:#30206c;
+ color:#075b91;
 }
 
 .field{margin:13px 0}
@@ -364,7 +416,7 @@ button{cursor:pointer}
 .viewerbar{
  min-height:42px;
  max-height:42px;
- background:linear-gradient(135deg,#171039,#5141d5);
+ background:linear-gradient(135deg,#071b32,#0877bd);
  color:#fff;
  display:flex;
  align-items:center;
@@ -404,9 +456,11 @@ button{cursor:pointer}
   flex-wrap:wrap;
  }
 
- .brand{font-size:18px}
+ .brand{font-size:18px;gap:9px}
+ .logo{width:118px;height:62px;min-width:118px}
 
- .adminbar{width:100%}
+ .menu-wrap{margin-left:auto}
+ .menu-panel{right:0}
 
  .wrap{
   margin:22px auto;
@@ -452,7 +506,7 @@ button{cursor:pointer}
 
 <body>
 
-<!-- HEADER WITH SAISHA PNG LOGO -->
+<!-- ITMAC INFOCOM HEADER -->
 
 <header class="top">
 
@@ -460,37 +514,42 @@ button{cursor:pointer}
 
   <div class="logo">
    <img
-    src="./saish-logo.png"
-    alt="Saisha Logo"
+    src="./itmac-infocom-logo-4k.png"
+    alt="ITMAC INFOCOM Logo"
     onerror="this.style.display='none';"
    >
   </div>
 
-  <div>
-   Rishaweb
-   <small>Explore • Connect • Grow</small>
-  </div>
+  <div>ITMAC INFOCOM</div>
 
  </div>
 
- <div class="adminbar">
-
-  <span id="authLabel" style="font-size:12px;color:#cbd3e1">
-   Public access
-  </span>
-
-  <button id="loginBtn" class="btn ghost">
-   Admin Login
+ <div class="menu-wrap">
+  <button
+   id="menuToggle"
+   class="menu-toggle"
+   type="button"
+   aria-label="Open menu"
+   aria-expanded="false"
+   aria-controls="menuPanel">
+   <span></span><span></span><span></span>
   </button>
 
-  <button id="addBtn" class="btn ghost" hidden>
-   + Add Portal
-  </button>
+  <nav id="menuPanel" class="menu-panel" aria-label="Main menu">
+   <span id="authLabel">Public access</span>
 
-  <button id="logoutBtn" class="btn ghost" hidden>
-   Logout
-  </button>
+   <button id="loginBtn" class="btn ghost" type="button">
+    Admin Login
+   </button>
 
+   <button id="addBtn" class="btn ghost" type="button" hidden>
+    + Add Portal
+   </button>
+
+   <button id="logoutBtn" class="btn ghost" type="button" hidden>
+    Logout
+   </button>
+  </nav>
  </div>
 
 </header>
@@ -526,7 +585,7 @@ button{cursor:pointer}
  </section>
 
  <div class="footer">
-  © 2026 Rishaweb Portal | Powered by Firebase
+  © 2026 ITMAC INFOCOM | Powered by Firebase
  </div>
 
 </main>
@@ -1150,10 +1209,37 @@ async function removePortal(id) {
 $("search").addEventListener("input", render);
 
 
+/* THREE-LINE MENU */
+
+const menuToggle = $("menuToggle");
+const menuPanel = $("menuPanel");
+
+function closeMenu() {
+ menuPanel.classList.remove("open");
+ menuToggle.setAttribute("aria-expanded", "false");
+ menuToggle.setAttribute("aria-label", "Open menu");
+}
+
+menuToggle.addEventListener("click", () => {
+ const isOpen = menuPanel.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded", String(isOpen));
+ menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+});
+
+document.addEventListener("click", e => {
+ if (!e.target.closest(".menu-wrap")) closeMenu();
+});
+
+document.addEventListener("keydown", e => {
+ if (e.key === "Escape") closeMenu();
+});
+
+
 /* LOGIN MODAL */
 
 $("loginBtn").addEventListener("click", () => {
 
+ closeMenu();
  $("loginModal").classList.add("show");
 
 });
@@ -1169,6 +1255,7 @@ $("cancelLogin").addEventListener("click", () => {
 
 $("addBtn").addEventListener("click", () => {
 
+ closeMenu();
  openPortalModal();
 
 });
@@ -1182,6 +1269,8 @@ $("cancelPortal").addEventListener("click", closePortalModal);
 /* LOGOUT */
 
 $("logoutBtn").addEventListener("click", async () => {
+
+ closeMenu();
 
  try {
 
@@ -1332,4 +1421,3 @@ try {
 
 </body>
 </html>
-```
