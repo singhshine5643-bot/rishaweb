@@ -292,6 +292,19 @@ button{cursor:pointer}
 }
 .menu-panel .btn{width:100%;justify-content:center}
 
+/* SEARCH FIELD IN TOP HEADER, LEFT OF THE HAMBURGER MENU */
+.header-search{
+ flex:0 1 330px;
+ min-width:150px;
+ margin-left:auto;
+}
+.header-search .search{
+ display:block;
+ width:100%;
+ max-width:330px;
+ margin:0;
+}
+
 .status,.empty{
  background:#fff;
  border:1px solid var(--line);
@@ -452,14 +465,17 @@ button{cursor:pointer}
 @media(max-width:600px){
 
  .top{
-  padding:13px;
-  flex-wrap:wrap;
+  padding:12px 13px;
+  flex-wrap:nowrap;
+  gap:10px;
  }
 
- .brand{font-size:18px;gap:9px}
- .logo{width:118px;height:62px;min-width:118px}
-
- .menu-wrap{margin-left:auto}
+ .brand{font-size:16px;gap:7px;flex:0 1 auto;min-width:0}
+ .logo{width:66px;height:42px;min-width:66px}
+ .header-search{flex:1 1 auto;min-width:90px;margin-left:auto}
+ .header-search .search{width:100%;padding:10px 11px;font-size:13px}
+ .menu-wrap{flex:0 0 auto;margin-left:0}
+ .menu-toggle{width:42px;height:40px}
  .menu-panel{right:0}
 
  .wrap{
@@ -469,7 +485,6 @@ button{cursor:pointer}
 
  .toolbar{align-items:stretch}
 
- .search{width:100%}
 
  .grid{grid-template-columns:1fr}
 
@@ -524,6 +539,16 @@ button{cursor:pointer}
 
  </div>
 
+ <div class="header-search">
+  <input
+   id="search"
+   class="search"
+   type="search"
+   placeholder="🔍 Search portals..."
+   aria-label="Search portals"
+  >
+ </div>
+
  <div class="menu-wrap">
   <button
    id="menuToggle"
@@ -567,13 +592,7 @@ button{cursor:pointer}
 
   <h2>Available Portals</h2>
 
-  <input
-   id="search"
-   class="search"
-   type="search"
-   placeholder="🔍 Search portals..."
-   aria-label="Search portals"
-  >
+
 
  </section>
 
